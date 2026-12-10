@@ -52,7 +52,7 @@ func TestFixtureEventSequence(t *testing.T) {
 		session.KindSystem,           // attachment/task_reminder, line 12
 		session.KindUserMessage,      // harness-injected reminder, line 13
 		session.KindToolResult,       // orphan, line 14
-		session.KindSystem,           // cost-state, line 21 (the fold stays open across it)
+		session.KindSystem,           // cost-state, line 22 (the fold stays open across it)
 		session.KindAssistantMessage, // msg_02 anchor, closed at EOF
 	}
 	got := kinds(s.Events)
@@ -92,6 +92,7 @@ func TestFixtureMetaTotalsReport(t *testing.T) {
 	wantSkips := map[string]int{
 		"mode": 1, "file-history-snapshot": 1, "file-history-delta": 1,
 		"ai-title": 1, "atis-latch": 1, "bridge-session": 1, "frame-link": 1, "pr-link": 1,
+		"api-request-route": 1,
 	}
 	for k, n := range wantSkips {
 		if s.Report.SkippedRecords[k] != n {
@@ -137,8 +138,8 @@ func TestCostStateFixture(t *testing.T) {
 		details.ModelUsage["claude-fable-5"].ThinkingTokens != 20 {
 		t.Errorf("details = %+v, want the record verbatim", details)
 	}
-	if cost.Provenance == nil || cost.Provenance.Line != 21 {
-		t.Errorf("provenance = %+v, want line 21", cost.Provenance)
+	if cost.Provenance == nil || cost.Provenance.Line != 22 {
+		t.Errorf("provenance = %+v, want line 22", cost.Provenance)
 	}
 	if s.Report.SkippedRecords["cost-state"] != 0 {
 		t.Error("cost-state must not be skip-listed: it carries usage telemetry")

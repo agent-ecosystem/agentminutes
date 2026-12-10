@@ -165,6 +165,14 @@
         ]
       }
     },
+    "api-request-route": {
+      "keys": [
+        "credential",
+        "provider",
+        "sessionId",
+        "type"
+      ]
+    },
     "atis-latch": {
       "keys": [
         "atis",

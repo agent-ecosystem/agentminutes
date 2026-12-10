@@ -54,6 +54,7 @@ var requestTypes = map[string]bool{
 // session cost tracker persisted at exit (2.1.267+), which carries usage
 // telemetry and becomes a system event instead (see parser.costState).
 var skipTypes = map[string]bool{
+	"api-request-route":         true,
 	"artifact-autoreact-ledger": true,
 	"artifact-comment-monitor":  true,
 	"mode":                      true,
