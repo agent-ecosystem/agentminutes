@@ -6,6 +6,13 @@ the Go tag). Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1
 
 ## [Unreleased]
 
+### Fixed
+
+- Claude Code: the `api-request-route` record (2.1.337+; `sessionId`,
+  `provider`, `credential`, no model-visible content) is skip-listed.
+  Before this, every 2.1.337 transcript failed the strict parse with
+  `unrecognized record type "api-request-route"`.
+
 ## [0.9.0] - 2026-10-31
 
 Validated against Antigravity CLI 1.4.12, Claude Code 2.1.309, Codex CLI

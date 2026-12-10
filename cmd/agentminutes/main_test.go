@@ -65,7 +65,7 @@ func TestConvertJSONL(t *testing.T) {
 	}
 	// The stderr summary must carry the same per-type breakdown as the json
 	// report's skipped_records, so jsonl consumers can audit what dropped.
-	if !strings.Contains(stderr, "14 events, 8 skipped records (ai-title 1, atis-latch 1, bridge-session 1, file-history-delta 1, file-history-snapshot 1, frame-link 1, mode 1, pr-link 1)") {
+	if !strings.Contains(stderr, "14 events, 9 skipped records (ai-title 1, api-request-route 1, atis-latch 1, bridge-session 1, file-history-delta 1, file-history-snapshot 1, frame-link 1, mode 1, pr-link 1)") {
 		t.Errorf("stderr = %q, want per-type skip summary", stderr)
 	}
 }

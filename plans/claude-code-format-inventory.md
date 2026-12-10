@@ -41,6 +41,7 @@ Ten `type` values observed, in two clear families, plus (from 2.1.267) one sessi
 | `frame-link` | — | Local-file-to-artifact linkage (2.1.231): `sessionId`, `path`, `frameUrl` (claude.ai artifact URL), `title`, `timestamp`. Written when a session publishes a file as an artifact |
 | `artifact-comment-monitor` | — | Artifact comment-watch state (2.1.285): `v`, `sessionId`, `artifacts{<id>: {state, writtenAtMs, title}}`. No model-visible content |
 | `artifact-autoreact-ledger` | — | Artifact auto-reaction ledger (2.1.285): `v`, `sessionId`, `accountUuid`, `artifacts{<id>: {savedAt, stampHighWater, everBaselined, everHadThreads, turnTimestamps, threads}}`. No model-visible content |
+| `api-request-route` | — | API route record (2.1.337): `sessionId`, `provider` (`anthropic`, `customEndpoint`, `bedrock`, `vertex`, `foundry`, `anthropicAws`, `mantle`, `gateway`, `other`, or `unrecorded`), `credential` (`login`, `key`, `token`, `cloud`, `gateway`, `none`, `other`, or `unrecorded`). No `uuid` or `timestamp`. Written once per distinct provider/credential pair when the session first records a user or assistant message; no model-visible content. Unvalidated by drift probe: shape taken from the 2.1.337 writer and observed transcripts |
 
 These carry no model-visible content. Proposal: exclude from the event stream as an *explicit, enumerated* skip list, with counts surfaced in a parse report so nothing is silently dropped. Any `type` outside the known list is an error (or an `unknown` event in permissive mode).
 
